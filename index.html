@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="智慧银行 - 安全、专业、便捷的金融服务平台">
+    <meta name="keywords" content="智慧银行,网上银行,金融服务,存款,贷款,理财">
+    <meta name="author" content="智慧银行">
+    <meta name="robots" content="index, follow">
+    <title>智慧银行 - 您值得信赖的金融伙伴</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- Tailwind CSS 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#0066CC',
+                        accent: '#FFCC00',
+                        success: '#009966',
+                        warning: '#FF9900',
+                        danger: '#CC0000',
+                        dark: '#1A1A1A',
+                        light: '#F8F9FA',
+                        gray: {
+                            100: '#F8F9FA',
+                            200: '#E9ECEF',
+                            300: '#DEE2E6',
+                            400: '#CED4DA',
+                            500: '#ADB5BD',
+                            600: '#6C757D',
+                            700: '#495057',
+                            800: '#343A40',
+                            900: '#212529'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .bank-card {
+                background: linear-gradient(135deg, var(--tw-gradient-stops));
+                border-radius: 1rem;
+                box-shadow: 0 10px 25px -5px rgba(0, 51, 102, 0.1), 0 8px 10px -6px rgba(0, 51, 102, 0.05);
+                transition: all 0.3s ease;
+            }
+            .bank-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 20px 25px -5px rgba(0, 51, 102, 0.2), 0 10px 10px -5px rgba(0, 51, 102, 0.1);
+            }
+            .security-badge {
+                position: relative;
+                overflow: hidden;
+            }
+            .security-badge::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(45deg, transparent 49.9%, rgba(255, 204, 0, 0.3) 49.9%, rgba(255, 204, 0, 0.3) 50.1%, transparent 50.1%);
+                background-size: 20px 20px;
+                animation: security-scan 3s linear infinite;
+            }
+            @keyframes security-scan {
+                0% { background-position: 0 0; }
+                100% { background-position: 0 40px; }
+            }
+            .nav-shadow {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            }
+            .input-focus:focus {
+                outline: 2px solid rgba(0, 102, 204, 0.5);
+                border-color: #0066CC;
+            }
+            .btn-primary {
+                background-color: #0066CC;
+                color: white;
+                font-weight: 500;
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+                transition: all 300ms;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            .btn-primary:hover {
+                background-color: #0052a3;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .btn-secondary {
+                background-color: white;
+                border: 1px solid #ced4da;
+                color: #495057;
+                font-weight: 500;
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+                transition: all 300ms;
+                box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            }
+            .btn-secondary:hover {
+                background-color: #f8f9fa;
+                box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            }
+            .btn-success {
+                background-color: #009966;
+                color: white;
+                font-weight: 500;
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+                transition: all 300ms;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .btn-success:hover {
+                background-color: #007d52;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .btn-danger {
+                background-color: #CC0000;
+                color: white;
+                font-weight: 500;
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+                transition: all 300ms;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .btn-danger:hover {
+                background-color: #a30000;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .section-transition {
+                transition: opacity 0.5s ease, transform 0.5s ease;
+            }
+            .form-label {
+                display: block;
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: #495057;
+                margin-bottom: 0.25rem;
+            }
+            .form-input {
+                width: 100%;
+                padding: 0.5rem 1rem;
+                border: 1px solid #ced4da;
+                border-radius: 0.5rem;
+                transition: all 300ms;
+            }
+            .form-input:focus {
+                outline: 2px solid rgba(0, 102, 204, 0.5);
+                border-color: #0066CC;
+            }
+            .form-group {
+                margin-bottom: 1rem;
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                background-image: linear-gradient(135deg, #003366, #0066CC);
+            }
+            .financial-card {
+                background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+                border: 1px solid #dee2e6;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-2px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header id="header" class="bg-white nav-shadow fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="text-primary text-3xl">
+                    <i class="fa fa-university" aria-hidden="true"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-primary">智慧银行</h1>
+                    <p class="text-xs text-gray-500">您值得信赖的金融伙伴</p>
+                </div>
+            </div>
+            
+            <nav id="main-nav" class="hidden md:flex items-center gap-8">
+                <a href="#dashboard" class="nav-link text-gray-800 hover:text-primary font-medium transition-colors duration-300">首页</a>
+                <a href="#transactions" class="nav-link text-gray-800 hover:text-primary font-medium transition-colors duration-300">交易记录</a>
+                <a href="#store" class="nav-link text-gray-800 hover:text-primary font-medium transition-colors duration-300">积分商店</a>
+                <a href="#calculator" class="nav-link text-gray-800 hover:text-primary font-medium transition-colors duration-300">利息计算</a>
+                <div class="relative group">
+                    <a href="#" class="nav-link text-gray-800 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-1">
+                        金融服务 <i class="fa fa-angle-down text-xs" aria-hidden="true"></i>
+                    </a>
+                    <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">存款业务</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">贷款业务</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">理财产品</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">信用卡服务</a>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <a href="#" class="nav-link text-gray-800 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-1">
+                        帮助中心 <i class="fa fa-angle-down text-xs" aria-hidden="true"></i>
+                    </a>
+                    <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">常见问题</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">联系客服</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">安全中心</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">服务条款</a>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="flex items-center gap-4">
+                <div id="user-greeting" class="hidden items-center gap-2 text-gray-700">
+                    <span id="logged-user-name" class="font-medium"></span>
+                    <div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
+                        <i class="fa fa-user-circle-o" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <button id="logout-btn" class="hidden btn-secondary text-sm">
+                    <i class="fa fa-sign-out" aria-hidden="true"></i> 退出
+                </button>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <i class="fa fa-bars text-xl" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col">
+                <a href="#dashboard" class="mobile-nav-link py-3 px-2 text-gray-700 hover:bg-primary/5 hover:text-primary font-medium rounded-lg">首页</a>
+                <a href="#transactions" class="mobile-nav-link py-3 px-2 text-gray-700 hover:bg-primary/5 hover:text-primary font-medium rounded-lg">交易记录</a>
+                <a href="#store" class="mobile-nav-link py-3 px-2 text-gray-700 hover:bg-primary/5 hover:text-primary font-medium rounded-lg">积分商店</a>
+                <a href="#calculator" class="mobile-nav-link py-3 px-2 text-gray-700 hover:bg-primary/5 hover:text-primary font-medium rounded-lg">利息计算</a>
+                <div class="border-t border-gray-200 my-1"></div>
+                <a href="#" class="mobile-nav-link py-3 px-2 text-gray-700 hover:bg-primary/5 hover:text-primary font-medium rounded-lg">存款业务</a>
+                <a href="#" class="mobile-nav-link py-3 px-2 text-gray-700 hover:bg-primary/5 hover:text-primary font-medium rounded-lg">贷款业务</a>
+                <a href="#" class="mobile-nav-link py-3 px-2 text-gray-700 hover:bg-primary/5 hover:text-primary font-medium rounded-lg">帮助中心</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="flex-grow pt-24 pb-12 container mx-auto px-4">
+        <!-- 银行特色和安全提示区域 -->
+        <section id="bank-features" class="hidden md:block mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="flex items-center p-4 bg-white rounded-xl shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-4">
+                        <i class="fa fa-shield text-xl" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800">银行级安全保障</h3>
+                        <p class="text-sm text-gray-600">多重加密技术，保障资金安全</p>
+                    </div>
+                </div>
+                <div class="flex items-center p-4 bg-white rounded-xl shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-4">
+                        <i class="fa fa-bolt text-xl" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800">7×24小时服务</h3>
+                        <p class="text-sm text-gray-600">随时随地，便捷办理银行业务</p>
+                    </div>
+                </div>
+                <div class="flex items-center p-4 bg-white rounded-xl shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-4">
+                        <i class="fa fa-line-chart text-xl" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800">智能财富管理</h3>
+                        <p class="text-sm text-gray-600">个性化理财方案，实现资产增值</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 登录/注册表单 -->
+        <section id="auth-section" class="max-w-md mx-auto bg-white rounded-xl shadow-lg p-8 bank-card">
+            <div class="text-center mb-8">
+                <div class="text-5xl text-primary mb-4">
+                    <i class="fa fa-university" aria-hidden="true"></i>
+                </div>
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-gradient mb-2">智慧银行</h2>
+                <p class="text-gray-600">安全、专业、便捷的金融服务平台</p>
+                <div class="flex justify-center gap-2 mt-4">
+                    <div class="security-badge px-2 py-1 bg-primary/5 text-primary text-xs rounded-md flex items-center">
+                        <i class="fa fa-lock mr-1" aria-hidden="true"></i> 安全加密
+                    </div>
+                    <div class="px-2 py-1 bg-primary/5 text-primary text-xs rounded-md flex items-center">
+                        <i class="fa fa-check-circle mr-1" aria-hidden="true"></i> 官方认证
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 登录表单 -->
+            <div id="login-form" class="space-y-5">
+                <div class="form-group">
+                    <label for="login-username" class="form-label">用户名</label>
+                    <input type="text" id="login-username" class="form-input" placeholder="请输入用户名" required>
+                    <div class="error-message text-danger text-sm mt-1 hidden">请输入有效的用户名</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password" class="form-label">密码</label>
+                    <div class="relative">
+                        <input type="password" id="login-password" class="form-input pr-10" placeholder="请输入密码" required>
+                        <button type="button" class="toggle-password absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-eye-slash" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="error-message text-danger text-sm mt-1 hidden">请输入有效的密码</div>
+                </div>
+                
+                <button id="login-btn" class="w-full btn-primary">
+                    <i class="fa fa-sign-in" aria-hidden="true"></i> 登录
+                </button>
+                
+                <div class="text-center pt-4">
+                    <p class="text-gray-600">还没有账户？ <button id="show-register" class="text-primary font-medium hover:underline">立即注册</button></p>
+                </div>
+            </div>
+            
+            <!-- 注册表单 -->
+            <div id="register-form" class="space-y-5 hidden">
+                <div class="form-group">
+                    <label for="register-username" class="form-label">用户名</label>
+                    <input type="text" id="register-username" class="form-input" placeholder="请设置用户名" required>
+                    <div class="error-message text-danger text-sm mt-1 hidden">用户名必须包含3-20个字符</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password" class="form-label">密码</label>
+                    <div class="relative">
+                        <input type="password" id="register-password" class="form-input pr-10" placeholder="请设置密码" required>
+                        <button type="button" class="toggle-password absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-eye-slash" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="error-message text-danger text-sm mt-1 hidden">密码必须包含至少8个字符，包括字母和数字</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password" class="form-label">确认密码</label>
+                    <input type="password" id="confirm-password" class="form-input" placeholder="请再次输入密码" required>
+                    <div class="error-message text-danger text-sm mt-1 hidden">两次输入的密码不一致</div>
+                </div>
+                
+                <button id="register-btn" class="w-full btn-primary">
+                    <i class="fa fa-user-plus" aria-hidden="true"></i> 注册
+                </button>
+                
+                <div class="text-center pt-4">
+                    <p class="text-gray-600">已有账户？ <button id="show-login" class="text-primary font-medium hover:underline">返回登录</button></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 仪表盘区域 -->
+        <section id="dashboard-section" class="hidden section-transition opacity-0 translate-y-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-dark mb-2">账户概览</h2>
+                <p class="text-gray-600">欢迎回来，<span id="welcome-username" class="font-medium text-primary"></span></p>
+            </div>
+            
+            <!-- 账户卡片 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- 余额卡片 -->
+                <div class="bg-gradient-to-br from-primary to-secondary text-white rounded-xl p-6 shadow-xl card-hover border border-white/10 transform transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-white/90 text-sm font-medium">当前余额</p>
+                            <h3 class="text-3xl font-bold mt-1">¥ <span id="account-balance">0.00</span></h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center shadow-lg">
+                            <i class="fa fa-money text-2xl" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 pt-4 border-t border-white/10">
+                        <button id="deposit-btn" class="flex-1 bg-white/20 hover:bg-white/30 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa fa-plus-circle" aria-hidden="true"></i> 存款
+                        </button>
+                        <button id="withdraw-btn" class="flex-1 bg-white/20 hover:bg-white/30 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa fa-minus-circle" aria-hidden="true"></i> 取款
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 积分卡片 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover border border-gray-100 transform transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">我的积分</p>
+                            <h3 class="text-3xl font-bold text-amber-600 mt-1"><span id="user-points">0</span> 积分</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 shadow-md">
+                            <i class="fa fa-star text-2xl" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100">
+                        <p class="text-gray-500 text-sm">积分可在积分商店兑换礼品</p>
+                        <a href="#store" class="text-primary font-medium hover:text-primary/80 text-sm inline-flex items-center gap-1 mt-1 transition-colors duration-300">
+                            前往商店 <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 收益卡片 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover border border-gray-100 transform transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">本月利息</p>
+                            <h3 class="text-3xl font-bold text-green-600 mt-1">¥ <span id="monthly-interest">0.00</span></h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center text-green-600 shadow-md">
+                            <i class="fa fa-line-chart text-2xl" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100">
+                        <p class="text-gray-500 text-sm">当前年利率: <span id="interest-rate" class="font-medium">2.50%</span></p>
+                        <a href="#calculator" class="text-primary font-medium hover:text-primary/80 text-sm inline-flex items-center gap-1 mt-1 transition-colors duration-300">
+                            计算收益 <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 图表和快捷操作 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 支出分析图表 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 lg:col-span-2 transform transition-all duration-300 hover:shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-dark">支出分析</h3>
+                            <p class="text-gray-500 text-sm mt-1">查看您的支出分布和趋势</p>
+                        </div>
+                        <select id="chart-period" class="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white shadow-sm focus:ring-2 focus:ring-primary/50 focus:border-primary input-focus transition-all duration-300">
+                            <option value="month">本月</option>
+                            <option value="quarter">本季度</option>
+                            <option value="year">本年度</option>
+                        </select>
+                    </div>
+                    <div class="h-64 p-4 bg-gray-50 rounded-xl">
+                        <canvas id="expense-chart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- 快捷操作 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 transform transition-all duration-300 hover:shadow-xl">
+                    <h3 class="text-xl font-bold text-dark mb-6">快捷操作</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button id="transfer-btn" class="flex flex-col items-center justify-center p-5 bg-blue-50 hover:bg-blue-100 rounded-xl transition-all duration-300 text-primary card-hover shadow-sm hover:shadow-md">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                                <i class="fa fa-exchange text-xl" aria-hidden="true"></i>
+                            </div>
+                            <span class="text-sm font-medium">转账</span>
+                        </button>
+                        <button id="payment-btn" class="flex flex-col items-center justify-center p-5 bg-green-50 hover:bg-green-100 rounded-xl transition-all duration-300 text-success card-hover shadow-sm hover:shadow-md">
+                            <div class="w-12 h-12 rounded-full bg-success/10 flex items-center justify-center mb-2">
+                                <i class="fa fa-credit-card text-xl" aria-hidden="true"></i>
+                            </div>
+                            <span class="text-sm font-medium">支付</span>
+                        </button>
+                        <button class="flex flex-col items-center justify-center p-5 bg-amber-50 hover:bg-amber-100 rounded-xl transition-all duration-300 text-amber-600 card-hover shadow-sm hover:shadow-md">
+                            <div class="w-12 h-12 rounded-full bg-amber-600/10 flex items-center justify-center mb-2">
+                                <i class="fa fa-calendar-check-o text-xl" aria-hidden="true"></i>
+                            </div>
+                            <span class="text-sm font-medium">账单</span>
+                        </button>
+                        <button class="flex flex-col items-center justify-center p-5 bg-purple-50 hover:bg-purple-100 rounded-xl transition-all duration-300 text-purple-600 card-hover shadow-sm hover:shadow-md">
+                            <div class="w-12 h-12 rounded-full bg-purple-600/10 flex items-center justify-center mb-2">
+                                <i class="fa fa-bell text-xl" aria-hidden="true"></i>
+                            </div>
+                            <span class="text-sm font-medium">提醒</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 交易记录区域 -->
+        <section id="transactions-section" class="hidden section-transition opacity-0 translate-y-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-dark mb-2">交易记录</h2>
+                <p class="text-gray-600">查看您的所有交易详情</p>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 transform transition-all duration-300 hover:shadow-xl">
+                <!-- 搜索和筛选 -->
+                <div class="flex flex-col md:flex-row gap-4 mb-6">
+                    <div class="relative flex-grow">
+                        <input type="text" id="transaction-search" class="form-input pl-10 h-11 border-gray-300 focus:ring-2 focus:ring-primary/50 focus:border-primary rounded-lg transition-all duration-300" placeholder="搜索交易...">
+                        <div class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <select id="transaction-type" class="form-input h-11 border-gray-300 focus:ring-2 focus:ring-primary/50 focus:border-primary rounded-lg transition-all duration-300">
+                            <option value="all">全部类型</option>
+                            <option value="deposit">存款</option>
+                            <option value="withdraw">取款</option>
+                            <option value="transfer">转账</option>
+                            <option value="purchase">购买</option>
+                            <option value="interest">利息</option>
+                        </select>
+                        <select id="transaction-period" class="form-input h-11 border-gray-300 focus:ring-2 focus:ring-primary/50 focus:border-primary rounded-lg transition-all duration-300">
+                            <option value="7">最近7天</option>
+                            <option value="30">最近30天</option>
+                            <option value="90">最近90天</option>
+                            <option value="all">全部</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- 交易记录列表 -->
+                <div class="overflow-x-auto rounded-xl bg-gray-50">
+                    <table class="w-full min-w-full">
+                        <thead>
+                            <tr class="bg-gray-50 text-left text-gray-600 font-medium">
+                                <th class="py-4 px-6 rounded-tl-lg">日期</th>
+                                <th class="py-4 px-6">类型</th>
+                                <th class="py-4 px-6">描述</th>
+                                <th class="py-4 px-6">金额</th>
+                                <th class="py-4 px-6 rounded-tr-lg">状态</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-list">
+                            <!-- 交易记录将通过JavaScript动态生成 -->
+                            <tr class="border-t border-gray-100">
+                                <td colspan="5" class="py-12 text-center text-gray-500 bg-white">
+                                    <div class="inline-block p-6 bg-gray-50 rounded-full mb-4">
+                                        <i class="fa fa-history text-3xl text-gray-300" aria-hidden="true"></i>
+                                    </div>
+                                    <p class="text-lg font-medium text-gray-600">暂无交易记录</p>
+                                    <p class="text-sm text-gray-400 mt-1">开始您的第一笔交易吧</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- 分页 -->
+                <div class="flex justify-between items-center mt-6">
+                    <p class="text-gray-500 text-sm">显示 <span id="showing-count">0</span> 条记录</p>
+                    <div class="flex gap-2">
+                        <button class="w-9 h-9 flex items-center justify-center border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 hover:border-gray-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300" disabled>
+                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <button class="w-9 h-9 flex items-center justify-center border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 hover:border-gray-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300" disabled>
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 积分商店区域 -->
+        <section id="store-section" class="hidden section-transition opacity-0 translate-y-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-dark mb-2">积分商店</h2>
+                <p class="text-gray-600">使用您的积分兑换精美礼品</p>
+                <div class="flex items-center gap-2 mt-2 bg-amber-50 px-4 py-2 rounded-lg text-amber-700 inline-flex items-center">
+                    <i class="fa fa-info-circle" aria-hidden="true"></i>
+                    <span>当前积分: <strong id="store-points">0</strong></span>
+                </div>
+            </div>
+            
+            <!-- 商品列表 -->
+            <div id="store-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- 商品项将通过JavaScript动态生成 -->
+            </div>
+        </section>
+        
+        <!-- 利息计算器区域 -->
+        <section id="calculator-section" class="hidden section-transition opacity-0 translate-y-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-dark mb-2">利息计算器</h2>
+                <p class="text-gray-600">计算您的存款收益</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 计算器表单 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 transform transition-all duration-300 hover:shadow-xl">
+                    <h3 class="text-xl font-bold text-dark mb-6">存款参数</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="form-group">
+                            <label for="deposit-amount" class="form-label text-gray-700 font-medium mb-2 block">存款金额 (¥)</label>
+                            <input type="number" id="deposit-amount" class="form-input h-12 border-gray-300 focus:ring-2 focus:ring-primary/50 focus:border-primary rounded-lg transition-all duration-300" placeholder="请输入存款金额" min="0" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deposit-term" class="form-label text-gray-700 font-medium mb-2 block">存款期限 (月)</label>
+                            <input type="number" id="deposit-term" class="form-input h-12 border-gray-300 focus:ring-2 focus:ring-primary/50 focus:border-primary rounded-lg transition-all duration-300" placeholder="请输入存款期限" min="1" max="60" step="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interest-rate-input" class="form-label text-gray-700 font-medium mb-2 block">年利率 (%)</label>
+                            <input type="number" id="interest-rate-input" class="form-input h-12 border-gray-300 focus:ring-2 focus:ring-primary/50 focus:border-primary rounded-lg transition-all duration-300" placeholder="请输入年利率" min="0" max="20" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="compound-frequency" class="form-label text-gray-700 font-medium mb-2 block">复利计算方式</label>
+                            <select id="compound-frequency" class="form-input h-12 border-gray-300 focus:ring-2 focus:ring-primary/50 focus:border-primary rounded-lg transition-all duration-300">
+                                <option value="monthly">每月复利</option>
+                                <option value="quarterly">每季度复利</option>
+                                <option value="semiannually">每半年复利</option>
+                                <option value="annually">每年复利</option>
+                                <option value="simple">单利计算</option>
+                            </select>
+                        </div>
+                        
+                        <button id="calculate-interest-btn" class="w-full btn-primary h-12 text-lg transform transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2">
+                            <i class="fa fa-calculator" aria-hidden="true"></i> 计算收益
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 计算结果 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 transform transition-all duration-300 hover:shadow-xl">
+                    <h3 class="text-xl font-bold text-dark mb-6">计算结果</h3>
+                    
+                    <div id="calculation-result" class="space-y-4 opacity-50 transition-opacity duration-300">
+                        <div class="p-5 border border-gray-100 rounded-xl bg-gray-50 shadow-sm hover:shadow-md transition-all duration-300">
+                            <p class="text-gray-600 text-sm font-medium">本金</p>
+                            <p class="text-2xl font-bold text-dark mt-1">¥ <span id="result-principal">0.00</span></p>
+                        </div>
+                        
+                        <div class="p-5 border border-green-100 rounded-xl bg-green-50 shadow-sm hover:shadow-md transition-all duration-300">
+                            <p class="text-gray-600 text-sm font-medium">预计利息</p>
+                            <p class="text-2xl font-bold text-green-600 mt-1">¥ <span id="result-interest">0.00</span></p>
+                        </div>
+                        
+                        <div class="p-5 border border-primary/20 rounded-xl bg-primary/5 shadow-sm hover:shadow-md transition-all duration-300">
+                            <p class="text-gray-600 text-sm font-medium">到期总额</p>
+                            <p class="text-2xl font-bold text-primary mt-1">¥ <span id="result-total">0.00</span></p>
+                        </div>
+                        
+                        <div class="p-5 border border-gray-100 rounded-xl bg-white shadow-sm hover:shadow-md transition-all duration-300">
+                            <p class="text-gray-600 text-sm font-medium">到期日期</p>
+                            <p class="text-lg font-medium text-dark mt-1"><span id="result-maturity-date">--</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- 收益图表 -->
+                    <div class="mt-8">
+                        <h4 class="text-lg font-medium text-dark mb-4">收益增长趋势</h4>
+                        <div class="h-48 p-4 bg-gray-50 rounded-xl">
+                            <canvas id="interest-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-10 shadow-inner">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="text-white text-2xl bg-primary/20 p-2 rounded-lg">
+                            <i class="fa fa-university" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">智慧银行</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">安全、便捷的金融服务平台，让您的财富管理更加简单、智能、高效。</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300 hover:scale-110 transform">
+                            <i class="fa fa-weibo text-lg" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300 hover:scale-110 transform">
+                            <i class="fa fa-wechat text-lg" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300 hover:scale-110 transform">
+                            <i class="fa fa-twitter text-lg" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300 hover:scale-110 transform">
+                            <i class="fa fa-facebook text-lg" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6 relative pl-3">
+                        <span class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-primary rounded-full"></span>
+                        快速链接
+                    </h4>
+                    <ul class="space-y-3">
+                        <li><a href="#dashboard" class="text-gray-400 hover:text-primary transition-all duration-300 hover:translate-x-2 inline-flex items-center gap-2">
+                            <i class="fa fa-home w-4" aria-hidden="true"></i>
+                            <span>账户首页</span>
+                        </a></li>
+                        <li><a href="#transactions" class="text-gray-400 hover:text-primary transition-all duration-300 hover:translate-x-2 inline-flex items-center gap-2">
+                            <i class="fa fa-exchange w-4" aria-hidden="true"></i>
+                            <span>交易记录</span>
+                        </a></li>
+                        <li><a href="#store" class="text-gray-400 hover:text-primary transition-all duration-300 hover:translate-x-2 inline-flex items-center gap-2">
+                            <i class="fa fa-shopping-bag w-4" aria-hidden="true"></i>
+                            <span>积分商店</span>
+                        </a></li>
+                        <li><a href="#calculator" class="text-gray-400 hover:text-primary transition-all duration-300 hover:translate-x-2 inline-flex items-center gap-2">
+                            <i class="fa fa-calculator w-4" aria-hidden="true"></i>
+                            <span>利息计算</span>
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6 relative pl-3">
+                        <span class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-primary rounded-full"></span>
+                        联系我们
+                    </h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-3 group">
+                            <i class="fa fa-map-marker text-primary mt-1" aria-hidden="true"></i>
+                            <span class="group-hover:text-gray-300 transition-colors duration-300">中国北京市朝阳区金融街100号智慧金融中心</span>
+                        </li>
+                        <li class="flex items-center gap-3 group">
+                            <i class="fa fa-phone text-primary" aria-hidden="true"></i>
+                            <span class="group-hover:text-gray-300 transition-colors duration-300">400-123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3 group">
+                            <i class="fa fa-envelope text-primary" aria-hidden="true"></i>
+                            <span class="group-hover:text-gray-300 transition-colors duration-300">service@smartbank.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-8 text-center text-gray-500 text-sm">
+                <p class="mb-3">© 2025 智慧银行 版权所有 | 金融许可证: 12345678</p>
+                <div class="flex justify-center gap-6 text-xs">
+                    <a href="#" class="hover:text-gray-400 transition-colors duration-300">隐私政策</a>
+                    <a href="#" class="hover:text-gray-400 transition-colors duration-300">服务条款</a>
+                    <a href="#" class="hover:text-gray-400 transition-colors duration-300">风险提示</a>
+                    <a href="#" class="hover:text-gray-400 transition-colors duration-300">网站地图</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 模态框 -->
+    <div id="modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] overflow-auto">
+            <div class="p-6 border-b border-gray-200">
+                <h3 id="modal-title" class="text-xl font-bold text-dark">交易确认</h3>
+            </div>
+            <div class="p-6">
+                <div id="modal-content">
+                    <!-- 模态框内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex gap-3 justify-end">
+                <button id="modal-cancel" class="btn-secondary">取消</button>
+                <button id="modal-confirm" class="btn-primary">确认</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 通知提示 -->
+    <div id="notification" class="fixed top-6 right-6 bg-white rounded-xl shadow-xl p-5 max-w-xs z-50 transform translate-x-full transition-all duration-500 ease-in-out flex items-start gap-4 group">
+        <div id="notification-icon" class="text-success bg-success/10 p-2 rounded-lg">
+            <i class="fa fa-check-circle text-xl" aria-hidden="true"></i>
+        </div>
+        <div class="flex-1">
+            <h4 id="notification-title" class="font-medium text-dark text-base mb-1">操作成功</h4>
+            <p id="notification-message" class="text-sm text-gray-600 leading-relaxed">您的操作已成功完成</p>
+        </div>
+        <button id="notification-close" class="text-gray-400 hover:text-gray-600 transition-colors duration-300 opacity-0 group-hover:opacity-100">
+            <i class="fa fa-times" aria-hidden="true"></i>
+        </button>
+    </div>
+    
+    <!-- JavaScript 代码 -->
+    <script>
+        // 数据存储和安全相关
+        const STORAGE_KEY = 'smart_bank_data';
+        const SALT = 'smart_bank_salt_2025';
+        
+        // DOM 元素
+        const authSection = document.getElementById('auth-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const transactionsSection = document.getElementById('transactions-section');
+        const storeSection = document.getElementById('store-section');
+        const calculatorSection = document.getElementById('calculator-section');
+        
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const showRegisterBtn = document.getElementById('show-register');
+        const showLoginBtn = document.getElementById('show-login');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userGreeting = document.getElementById('user-greeting');
+        const loggedUserName = document.getElementById('logged-user-name');
+        const welcomeUsername = document.getElementById('welcome-username');
+        
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+        const modalConfirm = document.getElementById('modal-confirm');
+        const modalCancel = document.getElementById('modal-cancel');
+        
+        const notification = document.getElementById('notification');
+        const notificationTitle = document.getElementById('notification-title');
+        const notificationMessage = document.getElementById('notification-message');
+        const notificationIcon = document.getElementById('notification-icon');
+        const notificationClose = document.getElementById('notification-close');
+        
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const header = document.getElementById('header');
+        
+        // 表单字段
+        const loginUsername = document.getElementById('login-username');
+        const loginPassword = document.getElementById('login-password');
+        const registerUsername = document.getElementById('register-username');
+        const registerPassword = document.getElementById('register-password');
+        const confirmPassword = document.getElementById('confirm-password');
+        
+        // 账户信息显示
+        const accountBalance = document.getElementById('account-balance');
+        const userPoints = document.getElementById('user-points');
+        const storePoints = document.getElementById('store-points');
+        const monthlyInterest = document.getElementById('monthly-interest');
+        const interestRate = document.getElementById('interest-rate');
+        
+        // 交易相关按钮
+        const depositBtn = document.getElementById('deposit-btn');
+        const withdrawBtn = document.getElementById('withdraw-btn');
+        const transactionsList = document.getElementById('transactions-list');
+        
+        // 利息计算器
+        const depositAmount = document.getElementById('deposit-amount');
+        const depositTerm = document.getElementById('deposit-term');
+        const interestRateInput = document.getElementById('interest-rate-input');
+        const compoundFrequency = document.getElementById('compound-frequency');
+        const calculateInterestBtn = document.getElementById('calculate-interest-btn');
+        const calculationResult = document.getElementById('calculation-result');
+        
+        // 计算器结果
+        const resultPrincipal = document.getElementById('result-principal');
+        const resultInterest = document.getElementById('result-interest');
+        const resultTotal = document.getElementById('result-total');
+        const resultMaturityDate = document.getElementById('result-maturity-date');
+        
+        // 图表元素
+        const expenseChartCanvas = document.getElementById('expense-chart');
+        const interestChartCanvas = document.getElementById('interest-chart');
+        
+        // 当前登录用户
+        let currentUser = null;
+        
+        // 应用数据
+        let appData = {
+            users: {},
+            products: [
+                { id: 1, name: '高级保温杯', price: 500, description: '304不锈钢材质，24小时保温', image: 'https://picsum.photos/seed/cup/300/300' },
+                { id: 2, name: '智能手环', price: 1200, description: '心率监测，睡眠分析，50米防水', image: 'https://picsum.photos/seed/band/300/300' },
+                { id: 3, name: '无线耳机', price: 800, description: '主动降噪，40小时续航', image: 'https://picsum.photos/seed/headphones/300/300' },
+                { id: 4, name: '蓝牙音箱', price: 1500, description: '360°环绕音效，防水设计', image: 'https://picsum.photos/seed/speaker/300/300' },
+                { id: 5, name: '笔记本支架', price: 300, description: '多角度调节，散热设计', image: 'https://picsum.photos/seed/stand/300/300' },
+                { id: 6, name: '运动背包', price: 600, description: '轻量防水，多仓设计', image: 'https://picsum.photos/seed/bag/300/300' },
+                { id: 7, name: '智能台灯', price: 400, description: '无蓝光，自动调光', image: 'https://picsum.photos/seed/lamp/300/300' },
+                { id: 8, name: '咖啡券', price: 100, description: '星巴克中杯咖啡兑换券', image: 'https://picsum.photos/seed/coffee/300/300' }
+            ]
+        };
+        
+        // 初始化应用
+        function initApp() {
+            loadData();
+            initEventListeners();
+            checkLoginStatus();
+            initCharts();
+        }
+        
+        // 从本地存储加载数据
+        function loadData() {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                try {
+                    appData = JSON.parse(storedData);
+                } catch (e) {
+                    console.error('加载数据失败:', e);
+                }
+            }
+        }
+        
+        // 保存数据到本地存储
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        }
+        
+        // 安全哈希函数
+        function hashPassword(password) {
+            let hash = 0;
+            const combined = password + SALT;
+            if (combined.length === 0) return hash;
+            for (let i = 0; i < combined.length; i++) {
+                const char = combined.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return Math.abs(hash).toString(36);
+        }
+        
+        // 验证用户名和密码
+        function validateCredentials(username, password) {
+            if (!appData.users[username]) return false;
+            const hashedPassword = hashPassword(password);
+            return appData.users[username].password === hashedPassword;
+        }
+        
+        // 创建新用户
+        function createUser(username, password) {
+            if (appData.users[username]) return false;
+            
+            appData.users[username] = {
+                password: hashPassword(password),
+                balance: 1000,
+                points: 0,
+                transactions: [
+                    {
+                        id: Date.now(),
+                        type: 'deposit',
+                        description: '开户赠金',
+                        amount: 1000,
+                        date: new Date().toISOString(),
+                        status: 'completed'
+                    }
+                ]
+            };
+            
+            saveData();
+            return true;
+        }
+        
+        // 登录用户
+        function loginUser(username) {
+            currentUser = username;
+            updateUIForLoggedInUser();
+            localStorage.setItem('smart_bank_logged_in', username);
+            showNotification('欢迎回来', `您好，${username}！欢迎回到智慧银行。`, 'success');
+        }
+        
+        // 登出用户
+        function logoutUser() {
+            currentUser = null;
+            updateUIForLoggedOutUser();
+            localStorage.removeItem('smart_bank_logged_in');
+        }
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const loggedInUser = localStorage.getItem('smart_bank_logged_in');
+            if (loggedInUser && appData.users[loggedInUser]) {
+                loginUser(loggedInUser);
+            }
+        }
+        
+        // 更新登录用户的UI
+        function updateUIForLoggedInUser() {
+            authSection.classList.add('hidden');
+            dashboardSection.classList.remove('hidden');
+            
+            userGreeting.classList.remove('hidden');
+            logoutBtn.classList.remove('hidden');
+            loggedUserName.textContent = currentUser;
+            welcomeUsername.textContent = currentUser;
+            
+            updateAccountInfo();
+            
+            setTimeout(() => {
+                dashboardSection.classList.remove('opacity-0', 'translate-y-8');
+            }, 10);
+        }
+        
+        // 更新登出用户的UI
+        function updateUIForLoggedOutUser() {
+            authSection.classList.remove('hidden');
+            dashboardSection.classList.add('hidden', 'opacity-0', 'translate-y-8');
+            transactionsSection.classList.add('hidden', 'opacity-0', 'translate-y-8');
+            storeSection.classList.add('hidden', 'opacity-0', 'translate-y-8');
+            calculatorSection.classList.add('hidden', 'opacity-0', 'translate-y-8');
+            
+            userGreeting.classList.add('hidden');
+            logoutBtn.classList.add('hidden');
+            
+            loginForm.reset();
+            registerForm.reset();
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+        }
+        
+        // 更新账户信息显示
+        function updateAccountInfo() {
+            const user = appData.users[currentUser];
+            if (!user) return;
+            
+            accountBalance.textContent = user.balance.toFixed(2);
+            userPoints.textContent = user.points;
+            storePoints.textContent = user.points;
+            
+            calculateMonthlyInterest();
+            updateTransactionsList();
+            updateCharts();
+        }
+        
+        // 计算本月利息
+        function calculateMonthlyInterest() {
+            const user = appData.users[currentUser];
+            if (!user) return;
+            
+            const annualRate = 0.025;
+            const monthlyRate = annualRate / 12;
+            const monthlyInt = user.balance * monthlyRate;
+            
+            monthlyInterest.textContent = monthlyInt.toFixed(2);
+            interestRate.textContent = (annualRate * 100).toFixed(2) + '%';
+            interestRateInput.value = (annualRate * 100).toFixed(2);
+        }
+        
+        // 处理存款
+        function handleDeposit(amount) {
+            const user = appData.users[currentUser];
+            if (!user || amount <= 0) return false;
+            
+            user.balance += amount;
+            
+            user.transactions.push({
+                id: Date.now(),
+                type: 'deposit',
+                description: '存款',
+                amount: amount,
+                date: new Date().toISOString(),
+                status: 'completed'
+            });
+            
+            user.points += Math.floor(amount / 100);
+            
+            saveData();
+            updateAccountInfo();
+            
+            return true;
+        }
+        
+        // 处理转账
+        function handleTransfer(recipient, amount, message) {
+            const sender = appData.users[currentUser];
+            const receiver = appData.users[recipient];
+            
+            if (!sender || !receiver || amount <= 0 || amount > sender.balance) return false;
+            
+            sender.balance -= amount;
+            receiver.balance += amount;
+            
+            sender.transactions.push({
+                id: Date.now(),
+                type: 'transfer',
+                description: `转账给 ${recipient}` + (message ? `: ${message}` : ''),
+                amount: -amount,
+                date: new Date().toISOString(),
+                status: 'completed'
+            });
+            
+            receiver.transactions.push({
+                id: Date.now() + 1,
+                type: 'transfer',
+                description: `收到来自 ${currentUser} 的转账` + (message ? `: ${message}` : ''),
+                amount: amount,
+                date: new Date().toISOString(),
+                status: 'completed'
+            });
+            
+            saveData();
+            updateAccountInfo();
+            
+            return true;
+        }
+        
+        // 处理支付
+        function handlePayment(merchant, amount, description) {
+            const user = appData.users[currentUser];
+            
+            if (!user || amount <= 0 || amount > user.balance) return false;
+            
+            user.balance -= amount;
+            
+            user.transactions.push({
+                id: Date.now(),
+                type: 'payment',
+                description: description,
+                amount: -amount,
+                merchant: merchant,
+                date: new Date().toISOString(),
+                status: 'completed'
+            });
+            
+            user.points += Math.floor(amount / 200);
+            
+            saveData();
+            updateAccountInfo();
+            
+            return true;
+        }
+        
+        // 处理取款
+        function handleWithdraw(amount) {
+            const user = appData.users[currentUser];
+            if (!user || amount <= 0 || amount > user.balance) return false;
+            
+            user.balance -= amount;
+            
+            user.transactions.push({
+                id: Date.now(),
+                type: 'withdraw',
+                description: '取款',
+                amount: -amount,
+                date: new Date().toISOString(),
+                status: 'completed'
+            });
+            
+            saveData();
+            updateAccountInfo();
+            
+            return true;
+        }
+        
+        // 处理积分商品购买
+        function handlePurchase(productId) {
+            const user = appData.users[currentUser];
+            const product = appData.products.find(p => p.id === productId);
+            
+            if (!user || !product || user.points < product.price) return false;
+            
+            user.points -= product.price;
+            
+            user.transactions.push({
+                id: Date.now(),
+                type: 'purchase',
+                description: `积分兑换: ${product.name}`,
+                amount: 0,
+                points: -product.price,
+                date: new Date().toISOString(),
+                status: 'completed'
+            });
+            
+            saveData();
+            updateAccountInfo();
+            
+            return true;
+        }
+        
+        // 更新交易记录列表
+        function updateTransactionsList() {
+            const user = appData.users[currentUser];
+            if (!user) return;
+            
+            const sortedTransactions = [...user.transactions].sort((a, b) => 
+                new Date(b.date) - new Date(a.date)
+            );
+            
+            transactionsList.innerHTML = '';
+            
+            if (sortedTransactions.length === 0) {
+                transactionsList.innerHTML = `
+                    <tr class="border-t border-gray-100">
+                        <td colspan="5" class="py-8 text-center text-gray-500">
+                            <i class="fa fa-history text-4xl mb-2 block opacity-30" aria-hidden="true"></i>
+                            <p>暂无交易记录</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            sortedTransactions.forEach(transaction => {
+                const date = new Date(transaction.date);
+                const formattedDate = date.toLocaleDateString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                let typeClass = '';
+                let typeLabel = '';
+                let amountClass = '';
+                
+                switch (transaction.type) {
+                    case 'deposit':
+                        typeClass = 'bg-green-100 text-green-800';
+                        typeLabel = '存款';
+                        amountClass = 'text-green-600';
+                        break;
+                    case 'withdraw':
+                        typeClass = 'bg-red-100 text-red-800';
+                        typeLabel = '取款';
+                        amountClass = 'text-red-600';
+                        break;
+                    case 'transfer':
+                        typeClass = 'bg-blue-100 text-blue-800';
+                        typeLabel = '转账';
+                        amountClass = transaction.amount > 0 ? 'text-green-600' : 'text-red-600';
+                        break;
+                    case 'purchase':
+                        typeClass = 'bg-purple-100 text-purple-800';
+                        typeLabel = '购买';
+                        amountClass = transaction.amount < 0 ? 'text-red-600' : 'text-gray-600';
+                        break;
+                    case 'payment':
+                        typeClass = 'bg-green-100 text-green-800';
+                        typeLabel = '支付';
+                        amountClass = 'text-red-600';
+                        break;
+                    case 'interest':
+                        typeClass = 'bg-amber-100 text-amber-800';
+                        typeLabel = '利息';
+                        amountClass = 'text-green-600';
+                        break;
+                    default:
+                        typeClass = 'bg-gray-100 text-gray-800';
+                        typeLabel = '其他';
+                        amountClass = transaction.amount >= 0 ? 'text-green-600' : 'text-red-600';
+                }
+                
+                let amountDisplay = '';
+                if (transaction.points) {
+                    amountDisplay = `- ${transaction.points} 积分`;
+                } else if (transaction.amount > 0) {
+                    amountDisplay = `+ ¥${transaction.amount.toFixed(2)}`;
+                } else if (transaction.amount < 0) {
+                    amountDisplay = `- ¥${Math.abs(transaction.amount).toFixed(2)}`;
+                } else {
+                    amountDisplay = '-';
+                }
+                
+                const statusClass = transaction.status === 'completed' ? 'text-green-600' : 'text-amber-600';
+                const statusLabel = transaction.status === 'completed' ? '已完成' : '处理中';
+                
+                const transactionRow = document.createElement('tr');
+                transactionRow.className = 'border-t border-gray-100 hover:bg-gray-50 transition-colors duration-150';
+                transactionRow.innerHTML = `
+                    <td class="py-4 px-4">${formattedDate}</td>
+                    <td class="py-4 px-4">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium ${typeClass}">${typeLabel}</span>
+                    </td>
+                    <td class="py-4 px-4 text-gray-600">${transaction.description}</td>
+                    <td class="py-4 px-4 font-medium ${amountClass}">${amountDisplay}</td>
+                    <td class="py-4 px-4 text-sm ${statusClass}">${statusLabel}</td>
+                `;
+                
+                transactionsList.appendChild(transactionRow);
+            });
+            
+            document.getElementById('showing-count').textContent = sortedTransactions.length;
+        }
+        
+        // 显示存款模态框
+        function showDepositModal() {
+            modalTitle.textContent = '存款';
+            modalContent.innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-gray-600">请输入存款金额</p>
+                    <div class="form-group">
+                        <label for="modal-amount" class="form-label">存款金额 (¥)</label>
+                        <input type="number" id="modal-amount" class="form-input" placeholder="请输入存款金额" min="0" step="0.01" required>
+                    </div>
+                    <p class="text-sm text-gray-500">每存入100元可获得1积分</p>
+                </div>
+            `;
+            
+            modalConfirm.onclick = function() {
+                const amount = parseFloat(document.getElementById('modal-amount').value);
+                if (isNaN(amount) || amount <= 0) {
+                    showNotification('输入错误', '请输入有效的存款金额', 'error');
+                    return;
+                }
+                
+                if (handleDeposit(amount)) {
+                    showNotification('存款成功', `您已成功存入 ¥${amount.toFixed(2)}`, 'success');
+                } else {
+                    showNotification('存款失败', '操作过程中出现错误', 'error');
+                }
+                
+                hideModal();
+            };
+            
+            showModal();
+        }
+        
+        // 显示转账模态框
+        function showTransferModal() {
+            modalTitle.textContent = '转账';
+            modalContent.innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-gray-600">请输入转账信息</p>
+                    <div class="form-group">
+                        <label for="transfer-recipient" class="form-label">收款人用户名</label>
+                        <input type="text" id="transfer-recipient" class="form-input" placeholder="请输入收款人用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transfer-amount" class="form-label">转账金额 (¥)</label>
+                        <input type="number" id="transfer-amount" class="form-input" placeholder="请输入转账金额" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transfer-message" class="form-label">转账附言 (可选)</label>
+                        <input type="text" id="transfer-message" class="form-input" placeholder="请输入转账附言" maxlength="50">
+                    </div>
+                    <div class="p-3 bg-blue-50 rounded-lg">
+                        <p class="text-sm text-blue-700">当前余额: <strong>¥${appData.users[currentUser].balance.toFixed(2)}</strong></p>
+                    </div>
+                </div>
+            `;
+            
+            modalConfirm.onclick = function() {
+                const recipient = document.getElementById('transfer-recipient').value;
+                const amount = parseFloat(document.getElementById('transfer-amount').value);
+                const message = document.getElementById('transfer-message').value;
+                
+                if (!recipient.trim()) {
+                    showNotification('输入错误', '请输入收款人用户名', 'error');
+                    return;
+                }
+                
+                if (isNaN(amount) || amount <= 0) {
+                    showNotification('输入错误', '请输入有效的转账金额', 'error');
+                    return;
+                }
+                
+                if (recipient === currentUser) {
+                    showNotification('操作错误', '不能向自己转账', 'error');
+                    return;
+                }
+                
+                if (!appData.users[recipient]) {
+                    showNotification('操作错误', '收款人账户不存在', 'error');
+                    return;
+                }
+                
+                if (amount > appData.users[currentUser].balance) {
+                    showNotification('余额不足', '您的账户余额不足', 'error');
+                    return;
+                }
+                
+                if (handleTransfer(recipient, amount, message)) {
+                    showNotification('转账成功', `您已成功向 ${recipient} 转账 ¥${amount.toFixed(2)}`, 'success');
+                } else {
+                    showNotification('转账失败', '操作过程中出现错误', 'error');
+                }
+                
+                hideModal();
+            };
+            
+            showModal();
+        }
+        
+        // 显示支付模态框
+        function showPaymentModal() {
+            modalTitle.textContent = '支付';
+            modalContent.innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-gray-600">请输入支付信息</p>
+                    <div class="form-group">
+                        <label for="payment-merchant" class="form-label">商户名称</label>
+                        <input type="text" id="payment-merchant" class="form-input" placeholder="请输入商户名称" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-amount" class="form-label">支付金额 (¥)</label>
+                        <input type="number" id="payment-amount" class="form-input" placeholder="请输入支付金额" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-desc" class="form-label">支付描述 (可选)</label>
+                        <input type="text" id="payment-desc" class="form-input" placeholder="请输入支付描述" maxlength="50">
+                    </div>
+                    <div class="p-3 bg-green-50 rounded-lg">
+                        <p class="text-sm text-green-700">当前余额: <strong>¥${appData.users[currentUser].balance.toFixed(2)}</strong></p>
+                    </div>
+                </div>
+            `;
+            
+            modalConfirm.onclick = function() {
+                const merchant = document.getElementById('payment-merchant').value;
+                const amount = parseFloat(document.getElementById('payment-amount').value);
+                const description = document.getElementById('payment-desc').value || `向${merchant}支付`;
+                
+                if (!merchant.trim()) {
+                    showNotification('输入错误', '请输入商户名称', 'error');
+                    return;
+                }
+                
+                if (isNaN(amount) || amount <= 0) {
+                    showNotification('输入错误', '请输入有效的支付金额', 'error');
+                    return;
+                }
+                
+                if (amount > appData.users[currentUser].balance) {
+                    showNotification('余额不足', '您的账户余额不足', 'error');
+                    return;
+                }
+                
+                if (handlePayment(merchant, amount, description)) {
+                    showNotification('支付成功', `您已成功向 ${merchant} 支付 ¥${amount.toFixed(2)}`, 'success');
+                } else {
+                    showNotification('支付失败', '操作过程中出现错误', 'error');
+                }
+                
+                hideModal();
+            };
+            
+            showModal();
+        }
+        
+        // 显示取款模态框
+        function showWithdrawModal() {
+            modalTitle.textContent = '取款';
+            modalContent.innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-gray-600">请输入取款金额</p>
+                    <div class="form-group">
+                        <label for="modal-amount" class="form-label">取款金额 (¥)</label>
+                        <input type="number" id="modal-amount" class="form-input" placeholder="请输入取款金额" min="0" step="0.01" required>
+                    </div>
+                    <div class="p-3 bg-blue-50 rounded-lg">
+                        <p class="text-sm text-blue-700">当前余额: <strong>¥${appData.users[currentUser].balance.toFixed(2)}</strong></p>
+                    </div>
+                </div>
+            `;
+            
+            modalConfirm.onclick = function() {
+                const amount = parseFloat(document.getElementById('modal-amount').value);
+                if (isNaN(amount) || amount <= 0) {
+                    showNotification('输入错误', '请输入有效的取款金额', 'error');
+                    return;
+                }
+                
+                if (amount > appData.users[currentUser].balance) {
+                    showNotification('余额不足', '您的账户余额不足', 'error');
+                    return;
+                }
+                
+                if (handleWithdraw(amount)) {
+                    showNotification('取款成功', `您已成功取出 ¥${amount.toFixed(2)}`, 'success');
+                } else {
+                    showNotification('取款失败', '操作过程中出现错误', 'error');
+                }
+                
+                hideModal();
+            };
+            
+            showModal();
+        }
+        
+        // 显示购买确认模态框
+        function showPurchaseModal(product, paymentType = null) {
+            const canUseBalance = true;
+            const canUsePoints = true;
+            const balancePrice = product.price * 10;
+            
+            modalTitle.textContent = '购买确认';
+            
+            let priceDisplay = '';
+            if (canUsePoints && canUseBalance) {
+                priceDisplay = `
+                    <div class="form-group">
+                        <label class="form-label">选择支付方式</label>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="payment-method" value="points" class="w-4 h-4 text-primary" ${paymentType === 'points' ? 'checked' : ''}>
+                                <span>${product.price} 积分</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="payment-method" value="balance" class="w-4 h-4 text-primary" ${paymentType === 'balance' ? 'checked' : ''}>
+                                <span>¥${balancePrice.toFixed(2)} 余额</span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+            } else if (canUsePoints) {
+                priceDisplay = `<p class="text-amber-600 font-bold mt-2">${product.price} 积分</p>`;
+            } else {
+                priceDisplay = `<p class="text-primary font-bold mt-2">¥${balancePrice.toFixed(2)}</p>`;
+            }
+            
+            modalContent.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <img src="${product.image}" alt="${product.name}" class="w-24 h-24 object-cover rounded-lg">
+                        <div>
+                            <h4 class="font-bold text-lg">${product.name}</h4>
+                            <p class="text-gray-600 text-sm mt-1">${product.description}</p>
+                            ${priceDisplay}
+                        </div>
+                    </div>
+                    ${canUsePoints ? `
+                    <div class="p-3 bg-amber-50 rounded-lg">
+                        <p class="text-sm text-amber-700">您的积分: <strong>${appData.users[currentUser].points} 积分</strong></p>
+                    </div>
+                    ` : ''}
+                    ${canUseBalance ? `
+                    <div class="p-3 bg-blue-50 rounded-lg">
+                        <p class="text-sm text-blue-700">您的余额: <strong>¥${appData.users[currentUser].balance.toFixed(2)}</strong></p>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            modalConfirm.onclick = function() {
+                let success = false;
+                let message = '';
+                
+                if (canUsePoints && canUseBalance) {
+                    const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+                    if (paymentMethod === 'points') {
+                        success = handlePurchase(product.id);
+                        message = success ? `您已成功兑换 ${product.name}` : '您的积分不足或操作过程中出现错误';
+                    } else {
+                        success = handleBalancePurchase(product.id, balancePrice);
+                        message = success ? `您已成功购买 ${product.name}` : '您的余额不足或操作过程中出现错误';
+                    }
+                } else if (canUsePoints) {
+                    success = handlePurchase(product.id);
+                    message = success ? `您已成功兑换 ${product.name}` : '您的积分不足或操作过程中出现错误';
+                } else {
+                    success = handleBalancePurchase(product.id, balancePrice);
+                    message = success ? `您已成功购买 ${product.name}` : '您的余额不足或操作过程中出现错误';
+                }
+                
+                showNotification(success ? '成功' : '失败', message, success ? 'success' : 'error');
+                hideModal();
+            };
+            
+            showModal();
+        }
+        
+        // 处理余额购买
+        function handleBalancePurchase(productId, price) {
+            const user = appData.users[currentUser];
+            const product = appData.products.find(p => p.id === productId);
+            
+            if (!user || !product || !price || user.balance < price) {
+                return false;
+            }
+            
+            user.balance -= price;
+            
+            user.transactions.push({
+                id: Date.now(),
+                type: 'purchase',
+                description: `购买商品: ${product.name}`,
+                amount: -price,
+                date: new Date().toISOString(),
+                status: 'completed'
+            });
+            
+            saveData();
+            updateAccountInfo();
+            
+            return true;
+        }
+        
+        // 显示模态框
+        function showModal() {
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 隐藏模态框
+        function hideModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            modalConfirm.onclick = null;
+        }
+        
+        // 显示通知
+        function showNotification(title, message, type = 'success') {
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            
+            if (type === 'success') {
+                notificationIcon.className = 'text-success bg-success/10 p-2 rounded-lg';
+                notificationIcon.innerHTML = '<i class="fa fa-check-circle text-xl" aria-hidden="true"></i>';
+            } else if (type === 'error') {
+                notificationIcon.className = 'text-danger bg-danger/10 p-2 rounded-lg';
+                notificationIcon.innerHTML = '<i class="fa fa-times-circle text-xl" aria-hidden="true"></i>';
+            } else if (type === 'warning') {
+                notificationIcon.className = 'text-warning bg-warning/10 p-2 rounded-lg';
+                notificationIcon.innerHTML = '<i class="fa fa-exclamation-triangle text-xl" aria-hidden="true"></i>';
+            }
+            
+            notification.classList.remove('translate-x-full');
+            
+            setTimeout(hideNotification, 3000);
+        }
+        
+        // 隐藏通知
+        function hideNotification() {
+            notification.classList.add('translate-x-full');
+        }
+        
+        // 计算利息收益
+        function calculateInterest(principal, rate, term, frequency) {
+            const annualRate = rate / 100;
+            let totalAmount, totalInterest;
+            
+            if (frequency === 'simple') {
+                totalInterest = principal * annualRate * (term / 12);
+                totalAmount = principal + totalInterest;
+            } else {
+                let compoundPeriods = 0;
+                let ratePerPeriod = 0;
+                
+                switch (frequency) {
+                    case 'monthly':
+                        compoundPeriods = term;
+                        ratePerPeriod = annualRate / 12;
+                        break;
+                    case 'quarterly':
+                        compoundPeriods = Math.floor(term / 3);
+                        ratePerPeriod = annualRate / 4;
+                        break;
+                    case 'semiannually':
+                        compoundPeriods = Math.floor(term / 6);
+                        ratePerPeriod = annualRate / 2;
+                        break;
+                    case 'annually':
+                        compoundPeriods = Math.floor(term / 12);
+                        ratePerPeriod = annualRate;
+                        break;
+                }
+                
+                totalAmount = principal * Math.pow(1 + ratePerPeriod, compoundPeriods);
+                totalInterest = totalAmount - principal;
+            }
+            
+            return { totalAmount, totalInterest };
+        }
+        
+        // 生成收益趋势数据
+        function generateInterestTrend(principal, rate, term, frequency) {
+            const annualRate = rate / 100;
+            const data = [{ month: 0, amount: principal }];
+            
+            if (frequency === 'simple') {
+                const monthlyInterest = principal * annualRate / 12;
+                for (let i = 1; i <= term; i++) {
+                    data.push({
+                        month: i,
+                        amount: principal + (monthlyInterest * i)
+                    });
+                }
+            } else {
+                let currentAmount = principal;
+                let periods = [];
+                
+                switch (frequency) {
+                    case 'monthly':
+                        periods = Array.from({ length: term }, (_, i) => i + 1);
+                        break;
+                    case 'quarterly':
+                        periods = Array.from({ length: Math.ceil(term / 3) }, (_, i) => (i + 1) * 3);
+                        if (periods[periods.length - 1] > term) {
+                            periods[periods.length - 1] = term;
+                        }
+                        break;
+                    case 'semiannually':
+                        periods = Array.from({ length: Math.ceil(term / 6) }, (_, i) => (i + 1) * 6);
+                        if (periods[periods.length - 1] > term) {
+                            periods[periods.length - 1] = term;
+                        }
+                        break;
+                    case 'annually':
+                        periods = Array.from({ length: Math.ceil(term / 12) }, (_, i) => (i + 1) * 12);
+                        if (periods[periods.length - 1] > term) {
+                            periods[periods.length - 1] = term;
+                        }
+                        break;
+                }
+                
+                periods.forEach(month => {
+                    const monthsElapsed = month;
+                    let compoundPeriods = 0;
+                    let ratePerPeriod = 0;
+                    
+                    switch (frequency) {
+                        case 'monthly':
+                            compoundPeriods = monthsElapsed;
+                            ratePerPeriod = annualRate / 12;
+                            break;
+                        case 'quarterly':
+                            compoundPeriods = Math.floor(monthsElapsed / 3);
+                            ratePerPeriod = annualRate / 4;
+                            break;
+                        case 'semiannually':
+                            compoundPeriods = Math.floor(monthsElapsed / 6);
+                            ratePerPeriod = annualRate / 2;
+                            break;
+                        case 'annually':
+                            compoundPeriods = Math.floor(monthsElapsed / 12);
+                            ratePerPeriod = annualRate;
+                            break;
+                    }
+                    
+                    currentAmount = principal * Math.pow(1 + ratePerPeriod, compoundPeriods);
+                    data.push({
+                        month: monthsElapsed,
+                        amount: currentAmount
+                    });
+                });
+            }
+            
+            return data;
+        }
+        
+        // 初始化图表
+        let expenseChart, interestChart;
+        
+        function initCharts() {
+            if (!expenseChartCanvas || !interestChartCanvas) {
+                console.warn('图表元素不存在，跳过图表初始化');
+                return;
+            }
+            
+            // 支出分析图表
+            const expenseCtx = expenseChartCanvas.getContext('2d');
+            expenseChart = new Chart(expenseCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['餐饮', '购物', '交通', '娱乐', '住房', '其他'],
+                    datasets: [{
+                        label: '支出金额',
+                        data: [0, 0, 0, 0, 0, 0],
+                        backgroundColor: [
+                            'rgba(15, 82, 186, 0.7)',
+                            'rgba(22, 101, 216, 0.7)',
+                            'rgba(61, 138, 247, 0.7)',
+                            'rgba(103, 156, 255, 0.7)',
+                            'rgba(143, 183, 255, 0.7)',
+                            'rgba(183, 215, 255, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(15, 82, 186, 1)',
+                            'rgba(22, 101, 216, 1)',
+                            'rgba(61, 138, 247, 1)',
+                            'rgba(103, 156, 255, 1)',
+                            'rgba(143, 183, 255, 1)',
+                            'rgba(183, 215, 255, 1)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                            titleColor: '#1e293b',
+                            bodyColor: '#475569',
+                            borderColor: '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return `¥${context.parsed.y.toFixed(2)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.5)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '¥' + value;
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+            
+            // 利息增长图表
+            const interestCtx = interestChartCanvas.getContext('2d');
+            interestChart = new Chart(interestCtx, {
+                type: 'line',
+                data: {
+                    labels: ['0个月'],
+                    datasets: [{
+                        label: '本息合计',
+                        data: [0],
+                        borderColor: 'rgba(15, 82, 186, 1)',
+                        backgroundColor: 'rgba(15, 82, 186, 0.1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(15, 82, 186, 1)',
+                        pointRadius: 4,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                            titleColor: '#1e293b',
+                            bodyColor: '#475569',
+                            borderColor: '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 12,
+                            callbacks: {
+                                label: function(context) {
+                                    return `¥${context.parsed.y.toFixed(2)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.5)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '¥' + value;
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+        
+        // 更新图表数据
+        function updateCharts() {
+            if (!expenseChart) {
+                return;
+            }
+            
+            if (currentUser) {
+                const spendingData = [1200, 800, 500, 300, 1500, 400];
+                
+                expenseChart.data.datasets[0].data = spendingData;
+                expenseChart.update();
+            }
+        }
+        
+        // 更新利息计算图表
+        function updateInterestChart(principal, rate, term, frequency) {
+            if (!interestChart) {
+                return;
+            }
+            
+            const trendData = generateInterestTrend(principal, rate, term, frequency);
+            
+            interestChart.data.labels = trendData.map(item => `${item.month}个月`);
+            interestChart.data.datasets[0].data = trendData.map(item => item.amount);
+            interestChart.update();
+        }
+        
+        // 显示商店商品列表
+        function showStoreProducts() {
+            const storeProducts = document.getElementById('store-products');
+            storeProducts.innerHTML = '';
+            
+            appData.products.forEach(product => {
+                const user = appData.users[currentUser];
+                const canAffordPoints = user.points >= product.price;
+                const canAffordBalance = user.balance >= product.price * 10;
+                
+                const rating = Math.floor(Math.random() * 5) + 1;
+                const starsHTML = '<i class="fa fa-star text-amber-400"></i>'.repeat(rating) + 
+                                 '<i class="fa fa-star text-gray-200"></i>'.repeat(5 - rating);
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-xl overflow-hidden shadow-lg card-hover border border-gray-100 transform transition-all duration-300 hover:shadow-xl';
+                productCard.innerHTML = `
+                    <div class="relative h-56 overflow-hidden bg-gray-50">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-gray-900 mb-1">${product.name}</h3>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            ${starsHTML}
+                            <span class="ml-1 text-gray-500">(${rating}.0)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2 h-12">${product.description}</p>
+                        <div class="space-y-4 pt-3 border-t border-gray-100">
+                            <div class="flex justify-between items-center">
+                                <div class="text-amber-600 font-bold">
+                                    <i class="fa fa-star text-amber-500 mr-1"></i>${product.price} <span class="text-xs font-normal text-gray-500">积分</span>
+                                </div>
+                                <div class="text-gray-700 font-medium">
+                                    ¥${(product.price * 10).toFixed(2)} <span class="text-xs font-normal text-gray-500">元</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button class="btn-secondary flex-1 py-2 h-11 text-sm transition-all duration-300 hover:shadow-md ${!canAffordPoints ? 'opacity-50 cursor-not-allowed' : ''}" data-id="${product.id}" data-type="points">
+                                    <i class="fa fa-star text-amber-500 mr-1"></i> 积分兑换
+                                </button>
+                                <button class="btn-primary flex-1 py-2 h-11 text-sm transition-all duration-300 hover:shadow-md ${!canAffordBalance ? 'opacity-50 cursor-not-allowed' : ''}" data-id="${product.id}" data-type="balance">
+                                    <i class="fa fa-credit-card mr-1"></i> 余额购买
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                storeProducts.appendChild(productCard);
+            });
+            
+            // 添加商品点击事件
+            document.querySelectorAll('#store-products [data-id]').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.classList.contains('opacity-50')) return;
+                    
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const paymentType = this.getAttribute('data-type');
+                    const product = appData.products.find(p => p.id === productId);
+                    if (product) {
+                        showPurchaseModal(product, paymentType);
+                    }
+                });
+            });
+        }
+        
+        // 初始化事件监听
+        function initEventListeners() {
+            // 登录和注册表单切换
+            showRegisterBtn.addEventListener('click', function() {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+            });
+            
+            showLoginBtn.addEventListener('click', function() {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            });
+            
+            // 密码显示切换
+            document.querySelectorAll('.toggle-password').forEach(button => {
+                button.addEventListener('click', function() {
+                    const passwordInput = this.previousElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    if (passwordInput.type === 'password') {
+                        passwordInput.type = 'text';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    } else {
+                        passwordInput.type = 'password';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    }
+                });
+            });
+            
+            // 登录表单提交
+            loginBtn.addEventListener('click', function() {
+                const username = loginUsername.value.trim();
+                const password = loginPassword.value;
+                
+                if (!username) {
+                    showNotification('登录失败', '请输入用户名', 'error');
+                    return;
+                }
+                
+                if (!password) {
+                    showNotification('登录失败', '请输入密码', 'error');
+                    return;
+                }
+                
+                if (validateCredentials(username, password)) {
+                    loginUser(username);
+                } else {
+                    showNotification('登录失败', '用户名或密码错误', 'error');
+                }
+            });
+            
+            // 注册表单提交
+            registerBtn.addEventListener('click', function() {
+                const username = registerUsername.value.trim();
+                const password = registerPassword.value;
+                const confirmPwd = confirmPassword.value;
+                
+                if (!username || username.length < 3 || username.length > 20) {
+                    showNotification('注册失败', '用户名必须包含3-20个字符', 'error');
+                    return;
+                }
+                
+                if (!password || password.length < 8 || !/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) {
+                    showNotification('注册失败', '密码必须包含至少8个字符，包括字母和数字', 'error');
+                    return;
+                }
+                
+                if (password !== confirmPwd) {
+                    showNotification('注册失败', '两次输入的密码不一致', 'error');
+                    return;
+                }
+                
+                if (createUser(username, password)) {
+                    showNotification('注册成功', '您的账户已创建成功，请登录', 'success');
+                    showLoginBtn.click();
+                } else {
+                    showNotification('注册失败', '该用户名已被使用', 'error');
+                }
+            });
+            
+            // 退出登录
+            logoutBtn.addEventListener('click', function() {
+                logoutUser();
+                showNotification('已退出登录', '您已安全退出账户', 'success');
+            });
+            
+            // 存款和取款按钮
+            depositBtn.addEventListener('click', showDepositModal);
+            withdrawBtn.addEventListener('click', showWithdrawModal);
+            
+            // 转账和支付按钮
+            document.getElementById('transfer-btn').addEventListener('click', showTransferModal);
+            document.getElementById('payment-btn').addEventListener('click', showPaymentModal);
+            
+            // 模态框关闭
+            modalCancel.addEventListener('click', hideModal);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    hideModal();
+                }
+            });
+            
+            // 通知关闭
+            notificationClose.addEventListener('click', hideNotification);
+            
+            // 移动端菜单
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 导航菜单
+            document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId + '-section');
+                    
+                    if (targetSection) {
+                        [dashboardSection, transactionsSection, storeSection, calculatorSection].forEach(section => {
+                            section.classList.add('hidden', 'opacity-0', 'translate-y-8');
+                        });
+                        
+                        targetSection.classList.remove('hidden');
+                        setTimeout(() => {
+                            targetSection.classList.remove('opacity-0', 'translate-y-8');
+                        }, 10);
+                        
+                        mobileMenu.classList.add('hidden');
+                        
+                        document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(item => {
+                            item.classList.remove('text-primary');
+                            item.classList.add('text-gray-700');
+                        });
+                        this.classList.remove('text-gray-700');
+                        this.classList.add('text-primary');
+                        
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        
+                        if (targetId === '#transactions') {
+                            updateTransactionsList();
+                        } else if (targetId === '#store') {
+                            showStoreProducts();
+                        }
+                    }
+                });
+            });
+            
+            // 利息计算
+            calculateInterestBtn.addEventListener('click', function() {
+                const principal = parseFloat(depositAmount.value);
+                const term = parseInt(depositTerm.value);
+                const rate = parseFloat(interestRateInput.value);
+                const frequency = compoundFrequency.value;
+                
+                if (isNaN(principal) || principal <= 0) {
+                    showNotification('计算失败', '请输入有效的存款金额', 'error');
+                    return;
+                }
+                
+                if (isNaN(term) || term <= 0 || term > 60) {
+                    showNotification('计算失败', '请输入有效的存款期限（1-60个月）', 'error');
+                    return;
+                }
+                
+                if (isNaN(rate) || rate <= 0 || rate > 20) {
+                    showNotification('计算失败', '请输入有效的年利率（0-20%）', 'error');
+                    return;
+                }
+                
+                const result = calculateInterest(principal, rate, term, frequency);
+                
+                resultPrincipal.textContent = principal.toFixed(2);
+                resultInterest.textContent = result.totalInterest.toFixed(2);
+                resultTotal.textContent = result.totalAmount.toFixed(2);
+                
+                const maturityDate = new Date();
+                maturityDate.setMonth(maturityDate.getMonth() + term);
+                resultMaturityDate.textContent = maturityDate.toLocaleDateString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                });
+                
+                calculationResult.classList.remove('opacity-50');
+                
+                updateInterestChart(principal, rate, term, frequency);
+                
+                showNotification('计算完成', '收益计算已完成', 'success');
+            });
+            
+            // 监听滚动事件
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 10) {
+                    header.classList.add('py-2');
+                    header.classList.add('shadow-lg');
+                } else {
+                    header.classList.remove('py-2');
+                    header.classList.remove('shadow-lg');
+                }
+            });
+            
+            // 按Enter键提交表单
+            loginUsername.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginBtn.click();
+                }
+            });
+            
+            loginPassword.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginBtn.click();
+                }
+            });
+            
+            registerUsername.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    registerBtn.click();
+                }
+            });
+            
+            registerPassword.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    registerBtn.click();
+                }
+            });
+            
+            confirmPassword.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    registerBtn.click();
+                }
+            });
+        }
+        
+        // 启动应用
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
